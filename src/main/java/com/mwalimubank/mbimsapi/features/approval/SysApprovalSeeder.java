@@ -5,7 +5,7 @@ import com.mwalimubank.mbimsapi.features.approval.dto.SysApprovalRequestDTO;
 import com.mwalimubank.mbimsapi.features.approval.entity.SysApprovalEntity;
 import com.mwalimubank.mbimsapi.features.approval.enums.StatusEnum;
 import com.mwalimubank.mbimsapi.features.approval.repository.SysApprovalRepository;
-import com.mwalimubank.mbimsapi.features.asset_management.asset_request.AssetRequestEntity;
+import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.FinanceResourceRequestEntity;
 import com.mwalimubank.mbimsapi.features.role.RoleEntity;
 import com.mwalimubank.mbimsapi.features.user.UserEntity;
 import lombok.RequiredArgsConstructor;
@@ -30,7 +30,7 @@ public class SysApprovalSeeder implements CommandLineRunner {
                 createDto("User Approval", "Approvals For User", UserEntity.class.getSimpleName(), StatusEnum.PENDING),
                 createDto("Role Approval", "Approvals For  for Role", RoleEntity.class.getSimpleName(), StatusEnum.PENDING),
                 createDto("Department Approval", "Approvals For  for Department", DepartmentEntity.class.getSimpleName(), StatusEnum.PENDING),
-                createDto("Asset Request Approval", "Approvals For Asset Request", AssetRequestEntity.class.getSimpleName(), StatusEnum.PENDING)
+                createDto("Finance Resource Request Approval", "Approvals For Asset Request", FinanceResourceRequestEntity.class.getSimpleName(), StatusEnum.PENDING)
         );
 
         for (SysApprovalRequestDTO dto : approvals) {

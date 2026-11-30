@@ -1,17 +1,17 @@
-package com.mwalimubank.mbimsapi.features.asset_management.asset_request;
+package com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request;
 
-import com.mwalimubank.mbimsapi.core.dto.PaginationRequest;
 import com.mwalimubank.mbimsapi.core.dto.PagedResponse;
+import com.mwalimubank.mbimsapi.core.dto.PaginationRequest;
 import com.mwalimubank.mbimsapi.core.services.CurrentUserService;
 import com.mwalimubank.mbimsapi.features.approval.dto.ApprovalAwareDTO;
 import com.mwalimubank.mbimsapi.features.approval.util.ApprovalStatusUtil;
-import com.mwalimubank.mbimsapi.features.asset_management.asset_request.dto.AssetRequestResponseDTO;
-import com.mwalimubank.mbimsapi.features.asset_management.asset_request.dto.CreateAssetRequestDTO;
-import com.mwalimubank.mbimsapi.features.asset_management.requested_item.RequestedItemEntity;
-import com.mwalimubank.mbimsapi.features.asset_management.requested_item.RequestedItemRepository;
-import com.mwalimubank.mbimsapi.features.asset_management.requested_item.dto.RequestedItemResponseDTO;
 import com.mwalimubank.mbimsapi.features.common.PageSpecs;
 import com.mwalimubank.mbimsapi.features.common.services.PagedQueryService;
+import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.dto.CreateFinanceResourceRequestDTO;
+import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.dto.FinanceResourceRequestResponseDTO;
+import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item.RequestedItemEntity;
+import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item.RequestedItemRepository;
+import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item.dto.RequestedItemResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -22,9 +22,9 @@ import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
-public class AssetRequestService {
+public class FinanceResourceRequestService {
 
-    private final AssetRequestRepository repository;
+    private final FinanceResourceRequestRepository repository;
     private final RequestedItemRepository requestedItemRepository;
     private final ApprovalStatusUtil approvalStatusUtil;
     private final CurrentUserService currentUserService;
@@ -39,11 +39,11 @@ public class AssetRequestService {
     );
 
     // -------------------- LIST --------------------
-    public PagedResponse<AssetRequestResponseDTO> findAll(
+    public PagedResponse<FinanceResourceRequestResponseDTO> findAll(
             PaginationRequest pagination,
             String search
     ) {
-        Specification<AssetRequestEntity> spec = PageSpecs.and(
+        Specification<FinanceResourceRequestEntity> spec = PageSpecs.and(
                 PageSpecs.notDeleted(),
                 PageSpecs.searchLike(search, "name", "description")
         );
@@ -52,10 +52,10 @@ public class AssetRequestService {
                 repository,
                 spec,
                 pagination,
-                AssetRequestEntity.class,
-                AssetRequestEntity::getId,
-                AssetRequestResponseDTO::fromEntity,
-                AssetRequestResponseDTO::setApprovalStatus,
+                FinanceResourceRequestEntity.class,
+                FinanceResourceRequestEntity::getId,
+                FinanceResourceRequestResponseDTO::fromEntity,
+                FinanceResourceRequestResponseDTO::setApprovalStatus,
                 SORT_FIELDS,
                 SORT_ALIASES
         );
@@ -63,32 +63,32 @@ public class AssetRequestService {
 
     // -------------------- CREATE --------------------
     @Transactional
-    public AssetRequestResponseDTO create(CreateAssetRequestDTO request) {
-        AssetRequestEntity entity = new AssetRequestEntity();
+    public FinanceResourceRequestResponseDTO create(CreateFinanceResourceRequestDTO request) {
+        FinanceResourceRequestEntity entity = new FinanceResourceRequestEntity();
         entity.setName(request.getName());
         entity.setDescription(request.getDescription());
         // optionally set current user
         entity.setCreatedBy(currentUserService.getCurrentUser());
 
-        AssetRequestEntity saved = repository.save(entity);
-        return AssetRequestResponseDTO.fromEntity(saved);
+        FinanceResourceRequestEntity saved = repository.save(entity);
+        return FinanceResourceRequestResponseDTO.fromEntity(saved);
     }
 
     // -------------------- FIND ONE --------------------
-    public ApprovalAwareDTO<AssetRequestResponseDTO> findOne(Long id) {
-        AssetRequestEntity entity = repository.findById(id)
+    public ApprovalAwareDTO<FinanceResourceRequestResponseDTO> findOne(Long id) {
+        FinanceResourceRequestEntity entity = repository.findById(id)
                 .orElseThrow(() -> new IllegalStateException("AssetRequest not found"));
 
         return approvalStatusUtil.attachApprovalInfo(
-                AssetRequestResponseDTO.fromEntity(entity),
+                FinanceResourceRequestResponseDTO.fromEntity(entity),
                 entity
         );
     }
 
     // -------------------- UPDATE --------------------
     @Transactional
-    public AssetRequestResponseDTO update(Long id, CreateAssetRequestDTO request) {
-        AssetRequestEntity entity = repository.findById(id)
+    public FinanceResourceRequestResponseDTO update(Long id, CreateFinanceResourceRequestDTO request) {
+        FinanceResourceRequestEntity entity = repository.findById(id)
                 .orElseThrow(() -> new IllegalStateException("AssetRequest not found"));
 
         if (request.getName() != null) {
@@ -100,14 +100,14 @@ public class AssetRequestService {
 
         entity.setCreatedBy(currentUserService.getCurrentUser());
 
-        AssetRequestEntity updated = repository.save(entity);
-        return AssetRequestResponseDTO.fromEntity(updated);
+        FinanceResourceRequestEntity updated = repository.save(entity);
+        return FinanceResourceRequestResponseDTO.fromEntity(updated);
     }
 
     // -------------------- SUBMIT --------------------
     @Transactional
     public String submit(Long id) {
-        AssetRequestEntity entity = repository.findById(id)
+        FinanceResourceRequestEntity entity = repository.findById(id)
                 .orElseThrow(() -> new IllegalStateException("AssetRequest not found"));
 
         entity.setStatus(1);
@@ -119,7 +119,7 @@ public class AssetRequestService {
     // -------------------- DELETE --------------------
     @Transactional
     public void delete(Long id, boolean soft) {
-        AssetRequestEntity entity = repository.findById(id)
+        FinanceResourceRequestEntity entity = repository.findById(id)
                 .orElseThrow(() -> new IllegalStateException("AssetRequest not found"));
 
         if (soft) {

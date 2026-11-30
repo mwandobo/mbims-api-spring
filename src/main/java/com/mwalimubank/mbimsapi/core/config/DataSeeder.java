@@ -180,6 +180,12 @@ public class DataSeeder {
                     new PermissionDef("resource_request_update", "Edit Resource Request"),
                     new PermissionDef("resource_request_delete", "Delete Resource Request")
             )),
+            new PermissionGroup("finance_resource_request", List.of(
+                    new PermissionDef("finance_resource_request_create", "Create Finance Resource Request"),
+                    new PermissionDef("finance_resource_request_read", "View Finance Resource Request"),
+                    new PermissionDef("finance_resource_request_update", "Edit Finance Resource Request"),
+                    new PermissionDef("finance_resource_request_delete", "Delete Finance Resource Request")
+            )),
 
             new PermissionGroup("setting", List.of(
                     new PermissionDef("setting_read", "View Settings")

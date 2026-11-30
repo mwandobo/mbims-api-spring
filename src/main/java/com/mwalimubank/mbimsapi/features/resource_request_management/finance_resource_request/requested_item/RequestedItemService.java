@@ -1,18 +1,18 @@
-package com.mwalimubank.mbimsapi.features.asset_management.requested_item;
+package com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item;
 
-import com.mwalimubank.mbimsapi.core.dto.PaginationRequest;
 import com.mwalimubank.mbimsapi.core.dto.PagedResponse;
+import com.mwalimubank.mbimsapi.core.dto.PaginationRequest;
 import com.mwalimubank.mbimsapi.core.services.CurrentUserService;
 import com.mwalimubank.mbimsapi.features.approval.dto.ApprovalAwareDTO;
 import com.mwalimubank.mbimsapi.features.approval.util.ApprovalStatusUtil;
 import com.mwalimubank.mbimsapi.features.asset_management.asset.AssetEntity;
 import com.mwalimubank.mbimsapi.features.asset_management.asset.AssetRepository;
-import com.mwalimubank.mbimsapi.features.asset_management.asset_request.AssetRequestEntity;
-import com.mwalimubank.mbimsapi.features.asset_management.asset_request.AssetRequestRepository;
-import com.mwalimubank.mbimsapi.features.asset_management.requested_item.dto.CreateRequestedItemDTO;
-import com.mwalimubank.mbimsapi.features.asset_management.requested_item.dto.RequestedItemResponseDTO;
 import com.mwalimubank.mbimsapi.features.common.PageSpecs;
 import com.mwalimubank.mbimsapi.features.common.services.PagedQueryService;
+import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.FinanceResourceRequestEntity;
+import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.FinanceResourceRequestRepository;
+import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item.dto.CreateRequestedItemDTO;
+import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item.dto.RequestedItemResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -26,7 +26,7 @@ import java.util.Set;
 public class RequestedItemService {
 
     private final RequestedItemRepository repository;
-    private final AssetRequestRepository assetRequestRepository;
+    private final FinanceResourceRequestRepository assetRequestRepository;
     private final AssetRepository assetRepository;
     private final ApprovalStatusUtil approvalStatusUtil;
     private final CurrentUserService currentUserService;
@@ -70,7 +70,7 @@ public class RequestedItemService {
     // -------------------- CREATE (linked to a request + asset) --------------------
     @Transactional
     public RequestedItemResponseDTO create(Long requestId, CreateRequestedItemDTO dto) {
-        AssetRequestEntity request = assetRequestRepository.findById(requestId)
+        FinanceResourceRequestEntity request = assetRequestRepository.findById(requestId)
                 .orElseThrow(() -> new IllegalStateException("AssetRequest not found"));
 
         AssetEntity asset = assetRepository.findById(dto.getAssetId())

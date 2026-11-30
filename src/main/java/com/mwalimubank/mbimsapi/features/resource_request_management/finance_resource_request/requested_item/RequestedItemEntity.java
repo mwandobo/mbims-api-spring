@@ -1,8 +1,8 @@
-package com.mwalimubank.mbimsapi.features.asset_management.requested_item;
+package com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item;
 
 import com.mwalimubank.mbimsapi.core.entity.BaseEntity;
 import com.mwalimubank.mbimsapi.features.asset_management.asset.AssetEntity;
-import com.mwalimubank.mbimsapi.features.asset_management.asset_request.AssetRequestEntity;
+import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.FinanceResourceRequestEntity;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -23,7 +23,7 @@ public class RequestedItemEntity extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "request_id")
-    private AssetRequestEntity request;
+    private FinanceResourceRequestEntity request;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "asset_id")

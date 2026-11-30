@@ -1,40 +1,40 @@
-package com.mwalimubank.mbimsapi.features.asset_management.asset_request;
+package com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request;
 
 import com.mwalimubank.mbimsapi.core.dto.ApiResponse;
-import com.mwalimubank.mbimsapi.core.dto.PaginationRequest;
-import com.mwalimubank.mbimsapi.features.asset_management.asset_request.dto.CreateAssetRequestDTO;
-import com.mwalimubank.mbimsapi.features.asset_management.asset_request.dto.AssetRequestResponseDTO;
 import com.mwalimubank.mbimsapi.core.dto.PagedResponse;
+import com.mwalimubank.mbimsapi.core.dto.PaginationRequest;
 import com.mwalimubank.mbimsapi.features.approval.dto.ApprovalAwareDTO;
+import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.dto.CreateFinanceResourceRequestDTO;
+import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.dto.FinanceResourceRequestResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/v1/asset-requests")
+@RequestMapping("/api/v1/resource-request/finance-resource-request")
 @RequiredArgsConstructor
-public class AssetRequestController {
+public class FinanceResourceRequestController {
 
-    private final AssetRequestService service;
+    private final FinanceResourceRequestService service;
 
     @GetMapping
-    public PagedResponse<AssetRequestResponseDTO> findAll(
+    public PagedResponse<FinanceResourceRequestResponseDTO> findAll(
             PaginationRequest pagination,
             @RequestParam(required = false) String search) {
         return service.findAll(pagination, search);
     }
 
     @PostMapping
-    public AssetRequestResponseDTO create(@RequestBody CreateAssetRequestDTO request) {
+    public FinanceResourceRequestResponseDTO create(@RequestBody CreateFinanceResourceRequestDTO request) {
         return service.create(request);
     }
 
     @GetMapping("/{id}")
-    public ApprovalAwareDTO<AssetRequestResponseDTO> findOne(@PathVariable Long id) {
+    public ApprovalAwareDTO<FinanceResourceRequestResponseDTO> findOne(@PathVariable Long id) {
         return service.findOne(id);
     }
 
     @PatchMapping("/{id}")
-    public AssetRequestResponseDTO update(@PathVariable Long id, @RequestBody CreateAssetRequestDTO request) {
+    public FinanceResourceRequestResponseDTO update(@PathVariable Long id, @RequestBody CreateFinanceResourceRequestDTO request) {
         return service.update(id, request);
     }
 

@@ -1,7 +1,7 @@
-package com.mwalimubank.mbimsapi.features.asset_management.requested_item.dto;
+package com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item.dto;
 
 import com.mwalimubank.mbimsapi.core.utils.DateFormatterUtil;
-import com.mwalimubank.mbimsapi.features.asset_management.requested_item.RequestedItemEntity;
+import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item.RequestedItemEntity;
 import lombok.Data;
 
 @Data

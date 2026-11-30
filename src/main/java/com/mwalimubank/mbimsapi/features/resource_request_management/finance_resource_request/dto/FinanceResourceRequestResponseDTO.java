@@ -1,11 +1,11 @@
-package com.mwalimubank.mbimsapi.features.asset_management.asset_request.dto;
+package com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.dto;
 
 import com.mwalimubank.mbimsapi.core.utils.DateFormatterUtil;
-import com.mwalimubank.mbimsapi.features.asset_management.asset_request.AssetRequestEntity;
+import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.FinanceResourceRequestEntity;
 import lombok.Data;
 
 @Data
-public class AssetRequestResponseDTO {
+public class FinanceResourceRequestResponseDTO {
 
     private Long id;
     private String name;
@@ -23,8 +23,8 @@ public class AssetRequestResponseDTO {
     private String entityName;
     private String updatedAt;
 
-    public static AssetRequestResponseDTO fromEntity(AssetRequestEntity entity) {
-        AssetRequestResponseDTO dto = new AssetRequestResponseDTO();
+    public static FinanceResourceRequestResponseDTO fromEntity(FinanceResourceRequestEntity entity) {
+        FinanceResourceRequestResponseDTO dto = new FinanceResourceRequestResponseDTO();
         dto.setId(entity.getId());
         dto.setName(entity.getName());
         dto.setEntityName(entity.getClass().getSimpleName());
