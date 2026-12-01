@@ -1,7 +1,7 @@
 package com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request;
 
 import com.mwalimubank.mbimsapi.core.entity.BaseEntity;
-import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item.RequestedItemEntity;
+import com.mwalimubank.mbimsapi.features.resource_request_management.requested_item.RequestedItemEntity;
 import com.mwalimubank.mbimsapi.features.user.UserEntity;
 import jakarta.persistence.*;
 import lombok.Data;

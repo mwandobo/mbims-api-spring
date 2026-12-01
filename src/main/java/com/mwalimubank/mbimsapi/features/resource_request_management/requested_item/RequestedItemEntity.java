@@ -1,10 +1,14 @@
-package com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item;
+package com.mwalimubank.mbimsapi.features.resource_request_management.requested_item;
 
 import com.mwalimubank.mbimsapi.core.entity.BaseEntity;
 import com.mwalimubank.mbimsapi.features.asset_management.asset.AssetEntity;
 import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.FinanceResourceRequestEntity;
 import jakarta.persistence.*;
 import lombok.Data;
+import org.apache.poi.hpsf.Decimal;
+
+import java.math.BigDecimal;
+import java.text.DecimalFormat;
 
 @Data
 @Entity
@@ -29,6 +33,9 @@ public class RequestedItemEntity extends BaseEntity {
     @JoinColumn(name = "asset_id")
     private AssetEntity asset;
 
-    @Column(nullable = false)
-    private Integer quantity = 1;
+    @Column()
+    private Integer quantity;
+
+    @Column()
+    private BigDecimal amount ;
 }

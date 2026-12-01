@@ -1,4 +1,4 @@
-package com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item;
+package com.mwalimubank.mbimsapi.features.resource_request_management.requested_item;
 
 import com.mwalimubank.mbimsapi.core.dto.PagedResponse;
 import com.mwalimubank.mbimsapi.core.dto.PaginationRequest;
@@ -11,8 +11,8 @@ import com.mwalimubank.mbimsapi.features.common.PageSpecs;
 import com.mwalimubank.mbimsapi.features.common.services.PagedQueryService;
 import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.FinanceResourceRequestEntity;
 import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.FinanceResourceRequestRepository;
-import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item.dto.CreateRequestedItemDTO;
-import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item.dto.RequestedItemResponseDTO;
+import com.mwalimubank.mbimsapi.features.resource_request_management.requested_item.dto.CreateRequestedItemDTO;
+import com.mwalimubank.mbimsapi.features.resource_request_management.requested_item.dto.RequestedItemResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -33,7 +33,7 @@ public class RequestedItemService {
     private final PagedQueryService pagedQueryService;
 
     private static final Set<String> SORT_FIELDS = Set.of(
-            "id", "quantity", "createdAt"
+            "id", "quantity", "createdAt", "amount"
     );
 
     private static final Map<String, String> SORT_ALIASES = Map.of(
@@ -79,7 +79,8 @@ public class RequestedItemService {
         RequestedItemEntity entity = new RequestedItemEntity();
         entity.setRequest(request);
         entity.setAsset(asset);
-        entity.setQuantity(dto.getQuantity() != null ? dto.getQuantity() : 1);
+        entity.setQuantity(dto.getQuantity() );
+        entity.setAmount(dto.getAmount() );
 
         RequestedItemEntity saved = repository.save(entity);
         return RequestedItemResponseDTO.fromEntity(saved);

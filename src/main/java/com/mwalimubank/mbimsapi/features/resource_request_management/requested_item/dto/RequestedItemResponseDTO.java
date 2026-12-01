@@ -1,14 +1,18 @@
-package com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item.dto;
+package com.mwalimubank.mbimsapi.features.resource_request_management.requested_item.dto;
 
 import com.mwalimubank.mbimsapi.core.utils.DateFormatterUtil;
-import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item.RequestedItemEntity;
+import com.mwalimubank.mbimsapi.features.resource_request_management.requested_item.RequestedItemEntity;
 import lombok.Data;
+
+import java.math.BigDecimal;
+import java.text.DecimalFormat;
 
 @Data
 public class RequestedItemResponseDTO {
 
     private Long id;
     private Integer quantity;
+    private BigDecimal amount;
 
     // Asset info
     private Long assetId;
@@ -31,6 +35,7 @@ public class RequestedItemResponseDTO {
 
         dto.setId(entity.getId());
         dto.setQuantity(entity.getQuantity());
+        dto.setAmount(entity.getAmount());
 
         // Asset
         if (entity.getAsset() != null) {

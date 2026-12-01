@@ -1,16 +1,16 @@
-package com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item;
+package com.mwalimubank.mbimsapi.features.resource_request_management.requested_item;
 
 import com.mwalimubank.mbimsapi.core.dto.ApiResponse;
 import com.mwalimubank.mbimsapi.core.dto.PagedResponse;
 import com.mwalimubank.mbimsapi.core.dto.PaginationRequest;
 import com.mwalimubank.mbimsapi.features.approval.dto.ApprovalAwareDTO;
-import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item.dto.CreateRequestedItemDTO;
-import com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item.dto.RequestedItemResponseDTO;
+import com.mwalimubank.mbimsapi.features.resource_request_management.requested_item.dto.CreateRequestedItemDTO;
+import com.mwalimubank.mbimsapi.features.resource_request_management.requested_item.dto.RequestedItemResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/v1/requested-items")
+@RequestMapping("/api/v1/resource-request/requested-item")
 @RequiredArgsConstructor
 public class RequestedItemController {
 

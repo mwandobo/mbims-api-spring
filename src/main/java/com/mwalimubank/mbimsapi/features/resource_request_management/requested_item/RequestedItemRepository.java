@@ -1,4 +1,4 @@
-package com.mwalimubank.mbimsapi.features.resource_request_management.finance_resource_request.requested_item;
+package com.mwalimubank.mbimsapi.features.resource_request_management.requested_item;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
