@@ -4,6 +4,7 @@ import com.mwalimubank.mbimsapi.features.administration.department.DepartmentEnt
 import com.mwalimubank.mbimsapi.features.administration.employee.entity.EmployeeEntity;
 import com.mwalimubank.mbimsapi.features.administration.position.PositionEntity;
 import com.mwalimubank.mbimsapi.features.administration.unit.UnitEntity;
+import com.mwalimubank.mbimsapi.features.role.RoleEntity;
 import lombok.Data;
 
 import java.time.Instant;
@@ -28,6 +29,8 @@ public class EmployeeResponseDTO {
     private Long departmentId;
     private String positionName;
     private Long positionId;
+    private String roleName;
+    private Long roleId;
     private String email;
     private String mobilePhone;
     private String createdAt;
@@ -85,6 +88,17 @@ public class EmployeeResponseDTO {
         dto.setPositionId(
                 Optional.ofNullable(entity.getPosition())
                         .map(PositionEntity::getId)
+                        .orElse(null)
+        );
+
+        dto.setRoleName(
+                Optional.ofNullable(entity.getRole())
+                        .map(RoleEntity::getName)
+                        .orElse(null)
+        );
+        dto.setRoleId(
+                Optional.ofNullable(entity.getRole())
+                        .map(RoleEntity::getId)
                         .orElse(null)
         );
 

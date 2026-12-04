@@ -4,6 +4,7 @@ import com.mwalimubank.mbimsapi.core.entity.BaseEntity;
 import com.mwalimubank.mbimsapi.features.administration.department.DepartmentEntity;
 import com.mwalimubank.mbimsapi.features.administration.position.PositionEntity;
 import com.mwalimubank.mbimsapi.features.administration.unit.UnitEntity;
+import com.mwalimubank.mbimsapi.features.role.RoleEntity;
 import com.mwalimubank.mbimsapi.features.user.UserEntity;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -60,4 +61,8 @@ public class EmployeeEntity extends BaseEntity {
     @ManyToOne(fetch = FetchType.EAGER, optional = true)
     @JoinColumn(name = "position_id", nullable = true)
     private PositionEntity position;
+
+    @ManyToOne(fetch = FetchType.EAGER, optional = true)
+    @JoinColumn(name = "role_id", nullable = true)
+    private RoleEntity role;
 }

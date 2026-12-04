@@ -178,8 +178,8 @@ public String receiveCredentials(Long id) {
         user.setIsPasswordChanged(false);
 
         // Assign role based on position
-        assignRoleFromPosition(user, employee);
-
+        RoleEntity role = assignRoleFromPosition(user, employee);
+        employee.setRole(role);
         user = userRepository.save(user);
         log.info("Created new user for employee id={}", id);
     } else {
@@ -191,8 +191,8 @@ public String receiveCredentials(Long id) {
         user.setIsPasswordChanged(false);
 
         // Also update the role in case the position changed
-        assignRoleFromPosition(user, employee);
-
+        RoleEntity role = assignRoleFromPosition(user, employee);
+        employee.setRole(role);
         user = userRepository.save(user);
         log.info("Updated existing user for employee id={}", id);
     }
@@ -201,6 +201,7 @@ public String receiveCredentials(Long id) {
     sendAuthNotification(user, rawPassword, "receive-credentials", "Mbims Credentials");
 
     employee.setIsCredentialsShared(true);
+
     repository.save(employee);
 
     log.info("Credentials sent to user with email: {}", user.getEmail());
@@ -210,11 +211,8 @@ public String receiveCredentials(Long id) {
     /**
      * Finds the role that matches the employee's position name and attaches it to the user.
      */
-    private void assignRoleFromPosition(UserEntity user, EmployeeEntity employee) {
-        if (employee.getPosition() == null) {
-            log.warn("Employee id={} has no position – role not assigned", employee.getId());
-            return;
-        }
+    private RoleEntity assignRoleFromPosition(UserEntity user, EmployeeEntity employee) {
+
 
         String positionName = employee.getPosition().getName();
 
@@ -224,6 +222,8 @@ public String receiveCredentials(Long id) {
                 ));
 
         user.setRole(role);
+
+        return role;
     }
 
         public void sendAuthNotification(UserEntity user, String password, String template, String subject) {
