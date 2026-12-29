@@ -15,7 +15,7 @@ public interface GenericDetailRepository extends JpaRepository<GenericDetailEnti
 
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query(value = """
-        MERGE INTO MBIMS.generic_parameter AS t
+        MERGE INTO MBIMS.GENERIC_DETAIL AS t
         USING (
             SELECT
                 s.FK_GENERIC_HEADPAR   AS parameter_code,
@@ -23,7 +23,7 @@ public interface GenericDetailRepository extends JpaRepository<GenericDetailEnti
                 s.SHORT_DESCRIPTION    AS short_description,
                 s.PARAMETER_TYPE       AS parameter_type,
                 s.SERIAL_NUM           AS serial_number
-            FROM PROFITS.GENERIC_HEAD s
+            FROM PROFITS.GENERIC_DETAIL s
             WHERE s.FK_GENERIC_HEADPAR IS NOT NULL
         ) AS s
         ON (t.parameter_code = s.parameter_code)
