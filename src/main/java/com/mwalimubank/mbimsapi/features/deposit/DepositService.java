@@ -1,21 +1,14 @@
 package com.mwalimubank.mbimsapi.features.deposit;
-
 import com.mwalimubank.mbimsapi.core.dto.PaginationRequest;
-import com.mwalimubank.mbimsapi.features.deposit.dto.CreateDepositDTO;
 import com.mwalimubank.mbimsapi.features.common.services.PagedQueryService;
-
 import com.mwalimubank.mbimsapi.features.deposit.dto.DepositResponseDTO;
-import com.mwalimubank.mbimsapi.features.deposit.DepositEntity;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.mwalimubank.mbimsapi.core.dto.PagedResponse;
-import com.mwalimubank.mbimsapi.core.dto.PaginationDto;
 import com.mwalimubank.mbimsapi.features.approval.util.ApprovalStatusUtil;
 import com.mwalimubank.mbimsapi.core.services.CurrentUserService;
-import com.mwalimubank.mbimsapi.features.common.services.PagedQueryService;
 import com.mwalimubank.mbimsapi.features.approval.dto.ApprovalAwareDTO;
 import com.mwalimubank.mbimsapi.features.common.PageSpecs;
 import java.util.*;
@@ -59,13 +52,7 @@ public class DepositService {
           );
     }
 
-    @Transactional
-    public DepositResponseDTO create(CreateDepositDTO request) {
-        DepositEntity entity = new DepositEntity();
 
-        DepositEntity saved = repository.save(entity);
-        return DepositResponseDTO.fromEntity(saved);
-    }
 
     public ApprovalAwareDTO<DepositResponseDTO> findOne(Long id) {
         DepositEntity entity = repository.findById(id)
@@ -76,16 +63,7 @@ public class DepositService {
         );
     }
 
-    @Transactional
-    public DepositResponseDTO update(Long id, CreateDepositDTO request) {
-        DepositEntity entity = repository.findById(id)
-                .orElseThrow(() -> new IllegalStateException("Deposit not found"));
 
-
-
-        DepositEntity updated = repository.save(entity);
-        return DepositResponseDTO.fromEntity(updated);
-    }
 
     @Transactional
     public void delete(Long id, boolean soft) {
