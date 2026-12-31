@@ -15,7 +15,6 @@ public class PerformanceController {
 
     private final PerformanceService service;
 
-
     @GetMapping("/individual-stats")
     public List<IndividualPerformanceDTO> individualStats(
             @RequestParam(defaultValue = "CUSTOMER") MetricEnum sortBy,
