@@ -570,4 +570,12 @@ Authorization: Bearer {{token}}
 POST {{base_url}}/loans/sync
 Authorization: Bearer {{token}}
 
+###
+GET {{base_url}}/expenses
+Authorization: Bearer {{token}}
+
+###
+POST {{base_url}}/expenses/sync
+Authorization: Bearer {{token}}
+
 
