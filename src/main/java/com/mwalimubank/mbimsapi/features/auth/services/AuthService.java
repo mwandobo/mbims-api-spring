@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -50,7 +51,8 @@ public class AuthService {
             UserEntity user = userRepository.findByEmail(loginRequest.getEmail())
                     .orElseThrow(() -> new IllegalStateException("User not found"));
 
-            Authentication authentication = authenticationManager.authenticate(
+            Authentication authentication;
+            authentication = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
                             loginRequest.getEmail(),
                             loginRequest.getPassword()
@@ -58,7 +60,6 @@ public class AuthService {
             );
 
             log.info("User : {}", user.getIsOtpVerified());
-
 
 
             if (!Boolean.TRUE.equals(user.getIsOtpVerified())) {
@@ -79,9 +80,9 @@ public class AuthService {
                     notifications
             );
 
-        } catch (Exception ex) {
-            log.error("Login failed for user: {}", loginRequest.getEmail(), ex);
-            throw new IllegalStateException(ex.getMessage());
+        }  catch (AuthenticationException e) {
+            log.warn("Login failed for user: {} ({})", loginRequest.getEmail(), e.getMessage());
+            throw e;
         }
     }
     public RegisterResponse register(RegisterRequest registerRequest) {

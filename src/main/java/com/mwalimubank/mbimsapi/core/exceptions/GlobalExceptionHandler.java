@@ -1,14 +1,20 @@
 package com.mwalimubank.mbimsapi.core.exceptions;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
+import org.springframework.security.authentication.LockedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 import org.springframework.web.servlet.NoHandlerFoundException;
+
 
 import java.time.Instant;
 import java.util.stream.Collectors;
@@ -91,6 +97,24 @@ public class GlobalExceptionHandler {
                 "Invalid Request Body",
                 ex.getMostSpecificCause().getMessage(),
                 path
+        ));
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ErrorResponse> handleAuthentication(AuthenticationException ex,
+                                                              HttpServletRequest request) {
+        String message = ex instanceof BadCredentialsException
+                ? "Invalid email or password"
+                : ex instanceof DisabledException || ex instanceof LockedException
+                ? "Your account is unavailable. Please contact support."
+                : "Authentication failed";
+
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new ErrorResponse(
+                Instant.now(),
+                HttpStatus.UNAUTHORIZED.value(),
+                "Unauthorized",
+                message,
+                request.getRequestURI()
         ));
     }
 }
